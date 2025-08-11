@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simple</title>
+</head>
+<body>
+    <h1>Test Simple de Funciones</h1>
+    
+    <button onclick="testAlert()">Test Alert</button>
+    <button onclick="testConsole()">Test Console</button>
+    
+    <script>
+        function testAlert() {
+            alert('¡Función funciona!');
+        }
+        
+        function testConsole() {
+            console.log('Función de consola funciona');
+            document.body.innerHTML += '<p>✅ Función de consola ejecutada</p>';
+        }
+        
+        console.log('Script cargado correctamente');
+    </script>
+</body>
+</html>

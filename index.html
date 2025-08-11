@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate-key="page_title">J-Bank - Tu banco, tu confianza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container header-flex">
+            <div class="logo-accesibilidad">
+                <img src="img/logo.png" alt="Logo de Ficohsa" class="logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" data-translate-key="inicio">Inicio</a></li>
+                    <li class="dropdown">
+                        <a href="#" data-translate-key="productos">Productos</a>
+                        <ul class="dropdown-content">
+                            <li><a href="#" data-translate-key="accounts">Cuentas</a></li>
+                            <li><a href="#" data-translate-key="cards">Tarjetas</a></li>
+                            <li><a href="#" data-translate-key="loans">Préstamos</a></li>
+                            <li><a href="#" data-translate-key="investments">Inversiones</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" data-translate-key="servicios_online">Servicios en línea</a></li>
+                    <li><a href="formulario_factura.html" data-translate-key="generar_factura"
+                            onclick="window.location.href='formulario_factura.html'; return false;">Generar Factura</a>
+                    </li>
+                    <li><a href="#" data-translate-key="atencion_cliente">Atención al cliente</a></li>
+                    <li><a href="#" data-translate-key="sobre_nosotros">Sobre nosotros</a></li>
+                    <li><a href="#" data-translate-key="seguridad">Seguridad</a></li>
+                    <li><a href="#" data-translate-key="noticias_blog">Noticias / Blog</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <select class="idioma">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-bg">
+            <source src="img/ciudad.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1 data-translate-key="hero_title">¡Bienvenido a J-Bank!<br>Tu confianza, nuestro compromiso.</h1>
+            <p data-translate-key="hero_subtitle">Servicios financieros modernos, seguros y a tu alcance.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-cta" data-translate-key="access_account">Accede a tu cuenta</a>
+                <a href="#" class="btn-cta" data-translate-key="request_loan">Solicita un préstamo</a>
+                <a href="formulario_factura.html" class="btn-cta" data-translate-key="generate_invoice"
+                    onclick="window.location.href='formulario_factura.html'; return false;">Generar Factura</a>
+                <a href="#" class="btn-cta" data-translate-key="contact_us">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="productos" style="background-color: #e6f7ff;">
+        <video autoplay muted loop class="productos-bg">
+            <source src="" type="video/mp4">
+        </video>
+        <h2 data-translate-key="services_section_title">Todo lo que necesitas, en un solo banco</h2>
+        <div class="productos-grid">
+            <div class="producto-card">
+                <div class="icono-svg">
+                    <!-- Imagen para Tarjetas de crédito y débito -->
+                    <img src="img/tarjetas de credito.jpg" alt="Tarjetas de crédito y débito">
+                </div>
+                <h3 data-translate-key="credit_debit_cards">Tarjetas de crédito y débito</h3>
+                <p data-translate-key="credit_debit_cards_desc">Controla tus gastos y paga con confianza.</p>
+                <button class="btn-producto" id="btn-solicitar-tarjeta">Solicitar tarjeta</button>
+            </div>
+            <div class="producto-card">
+                <div class="icono-svg">
+                    <!-- Imagen para Cuentas de ahorro y corriente -->
+                    <img src="img/ahorro.jpg" alt="Cuentas de ahorro y corriente">
+                </div>
+                <h3 data-translate-key="savings_checking_accounts">Cuentas de ahorro y corriente</h3>
+                <p data-translate-key="savings_checking_accounts_desc">Ahorra inteligentemente o maneja tus pagos
+                    diarios.</p>
+                <button class="btn-producto" id="btn-abrir-cuenta">Abrir cuenta</button>
+            </div>
+            <div class="producto-card">
+                <div class="icono-svg">
+                    <!-- Imagen para Banca en línea y móvil -->
+                    <img src="img/applaptopbanco.jpg" alt="Banca en línea y móvil">
+                </div>
+                <h3 data-translate-key="online_mobile_banking">Banca en línea y móvil</h3>
+                <p data-translate-key="online_mobile_banking_desc">Consulta saldos, paga servicios y transfiere desde
+                    donde estés.</p>
+                <button class="btn-producto" id="btn-activar-banca">Activar banca en línea</button>
+            </div>
+            <div class="producto-card">
+                <div class="icono-svg">
+                    <!-- Imagen para Préstamos personales -->
+                    <img src="img/prestamocasa.jpg" alt="Préstamos personales">
+                </div>
+                <h3 data-translate-key="personal_loans_service">Préstamos personales</h3>
+                <p data-translate-key="personal_loans_service_desc">Haz realidad tus metas. Simula tu crédito ahora.</p>
+                <button class="btn-producto" id="btn-simular-credito">Simular crédito</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADORES -->
+    <section class="simuladores">
+
+        <div class="simuladores-overlay"></div>
+        <div class="simuladores-content-wrapper">
+            <h2>Simuladores Interactivos</h2>
+            <div class="simuladores-grid">
+                <!-- Simulador de Préstamos -->
+                <div class="simulador-card">
+                    <h3>Simulador de Préstamos</h3>
+                    <div class="simulador-linea">
+                        <label for="montoSlider">Monto:</label>
+                        <input type="range" min="1000" max="100000" value="20000" id="montoSlider">
+                        <span id="montoValor">L 20,000</span>
+                    </div>
+                    <div class="simulador-linea">
+                        <label for="plazoSlider">Plazo (meses):</label>
+                        <input type="range" min="6" max="60" value="24" id="plazoSlider">
+                        <span id="plazoValor">24 meses</span>
+                    </div>
+                    <div class="simulador-linea">
+                        <label for="tasaSlider">Tasa (% anual):</label>
+                        <input type="range" min="5" max="30" value="12" id="tasaSlider">
+                        <span id="tasaValor">12%</span>
+                    </div>
+                    <div class="simulador-resultado" id="resultadoPrestamo">
+                        <strong>Pago mensual estimado:</strong>
+                        <span id="pagoMensual">L 940.00</span>
+                    </div>
+                </div>
+                <!-- Simulador de Ahorro -->
+                <div class="simulador-card">
+                    <h3>Simulador de Ahorro</h3>
+                    <div class="simulador-linea">
+                        <label for="ahorroSlider">Ahorro mensual:</label>
+                        <input type="range" min="100" max="10000" value="1000" id="ahorroSlider">
+                        <span id="ahorroValor">L 1,000</span>
+                    </div>
+                    <div class="simulador-linea">
+                        <label for="mesesSlider">Meses:</label>
+                        <input type="range" min="6" max="60" value="12" id="mesesSlider">
+                        <span id="mesesValor">12</span>
+                    </div>
+                    <div class="simulador-resultado" id="resultadoAhorro">
+                        <strong>Total estimado:</strong>
+                        <span id="totalAhorro">L 12,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: ¿POR QUÉ ELEGIRNOS? -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 data-translate-key="why_choose_us_title">¿Por qué elegirnos?</h2>
+            <div class="why-choose-us-grid">
+                <div class="why-choose-us-item">
+                    <span class="icon">🔒</span>
+                    <h3 data-translate-key="security_guaranteed_title">Seguridad garantizada</h3>
+                    <p data-translate-key="security_guaranteed_desc">Protegemos tu información y transacciones con la
+                        tecnología más avanzada.</p>
+                </div>
+                <div class="why-choose-us-item">
+                    <span class="icon">🚀</span>
+                    <h3 data-translate-key="fast_processes_title">Procesos rápidos</h3>
+                    <p data-translate-key="fast_processes_desc">Realiza tus gestiones bancarias de forma ágil y
+                        eficiente.</p>
+                </div>
+                <div class="why-choose-us-item">
+                    <span class="icon">📞</span>
+                    <h3 data-translate-key="personalized_support_title">Soporte personalizado</h3>
+                    <p data-translate-key="personalized_support_desc">Nuestro equipo está listo para ayudarte con
+                        atención cercana y eficaz.</p>
+                </div>
+                <div class="why-choose-us-item">
+                    <span class="icon">🌎</span>
+                    <h3 data-translate-key="accessible_anywhere_title">Accesible desde cualquier dispositivo</h3>
+                    <p data-translate-key="accessible_anywhere_desc">Accede a tus servicios bancarios desde tu
+                        computadora, tablet o móvil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHATBOT -->
+    <section class="chatbot">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">🤖</div>
+                <div class="chatbot-title">
+                    <h3 data-translate-key="virtual_assistant">Asistencia Virtual J-Bank</h3>
+                    <span class="chatbot-status" data-translate-key="online_status">En línea</span>
+                </div>
+                <button class="chatbot-minimize">−</button>
+            </div>
+            <div class="chatbot-content">
+                <div class="chatbot-messages">
+                    <div class="message bot" data-translate-key="chatbot_welcome">¡Hola! Soy tu asistente virtual. ¿En
+                        qué puedo ayudarte hoy?</div>
+                </div>
+                <div class="chatbot-input-container">
+                    <input type="text" placeholder="Escribe tu pregunta..." class="chatbot-input"
+                        data-translate-key="chatbot_input_placeholder">
+                    <button class="chatbot-send">➤</button>
+                </div>
+                <div class="chatbot-sugerencias">
+                    <button data-translate-key="how_to_open_account">¿Cómo abrir una cuenta?</button>
+                    <button data-translate-key="check_balance">Consultar saldo</button>
+                    <button data-translate-key="request_loan_suggestion">Solicitar préstamo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: SOBRE NOSOTROS -->
+    <section class="about-us">
+        <div class="container">
+            <div class="about-us-flex">
+                <div class="about-us-text">
+                    <h2 data-translate-key="about_us_section_title">J-Bank: más de 10 años de confianza</h2>
+                    <p data-translate-key="about_us_section_desc">Desde nuestra fundación en 2015, J-Bank se ha dedicado
+                        a ofrecer soluciones financieras innovadoras y seguras para individuos y empresas. Nuestra
+                        misión es impulsar el crecimiento económico y la estabilidad financiera de nuestros clientes a
+                        través de un servicio excepcional y productos a la medida. Con más de una década de experiencia,
+                        hemos construido una sólida reputación basada en la integridad, la transparencia y el compromiso
+                        con la comunidad.</p>
+                    <p data-translate-key="about_us_section_vision">Nuestra visión es ser el banco líder en innovación y
+                        sostenibilidad, adaptándonos constantemente a las necesidades cambiantes del mercado y superando
+                        las expectativas de nuestros clientes. Creemos en construir relaciones duraderas, basadas en la
+                        confianza y el respeto mutuo.</p>
+                </div>
+                <div class="about-us-image">
+                    <img src="img/banco.png" alt="Imagen de J-Bank" class="about-us-img">
+                </div>
+            </div>
+            <div class="about-us-values">
+                <h3 data-translate-key="our_values_title">Nuestros Valores</h3>
+                <ul>
+                    <li data-translate-key="value_innovation">Innovación: Buscamos soluciones creativas para un mundo en
+                        constante evolución.</li>
+                    <li data-translate-key="value_integrity">Integridad: Actuamos con honestidad y transparencia en
+                        todas nuestras operaciones.</li>
+                    <li data-translate-key="value_customer_focus">Foco en el Cliente: Nos esforzamos por entender y
+                        satisfacer las necesidades de cada cliente.</li>
+                    <li data-translate-key="value_social_responsibility">Responsabilidad Social: Contribuimos al
+                        bienestar de las comunidades donde operamos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonios">
+        <h2 data-translate-key="customer_testimonials">Lo que dicen nuestros clientes</h2>
+        <div class="testimonios-wrapper">
+            <div class="testimonios-carrusel">
+                <div class="testimonio">
+                    <img src="img/fotocliente1.jpg" alt="Foto del cliente 1" class="testimonio-img">
+                    <p data-translate-key="testimonial_1">"J-Bank me ayudó a cumplir mis metas de ahorro. ¡Excelente
+                        atención!"</p>
+                    <span data-translate-key="testimonial_author_1">- Ana López</span>
+                </div>
+                <div class="testimonio">
+                    <img src="img/fotocliente2.jpg" alt="Foto del cliente 2" class="testimonio-img">
+                    <p data-translate-key="testimonial_2">"La app es súper fácil de usar y muy segura."</p>
+                    <span data-translate-key="testimonial_author_2">- Carlos Méndez</span>
+                </div>
+
+                <div class="testimonio">
+                    <img src="img/fotocliente4.jpg" alt="Foto del cliente 4" class="testimonio-img">
+                    <p data-translate-key="testimonial_4">"Excelente servicio al cliente, siempre atentos a mis
+                        necesidades."</p>
+                    <span data-translate-key="testimonial_author_4">- Sofia Ramirez</span>
+                </div>
+                <div class="testimonio">
+                    <img src="img/fotocliente5.jpg" alt="Foto del cliente 5" class="testimonio-img">
+                    <p data-translate-key="testimonial_5">"Las tasas de interés son muy competitivas, me encanta."</p>
+                    <span data-translate-key="testimonial_author_5">- María García</span>
+                </div>
+                <div class="testimonio">
+                    <img src="img/fotocliente6.jpg" alt="Foto del cliente 6" class="testimonio-img">
+                    <p data-translate-key="testimonial_6">"La atención en sucursal es rápida y eficiente."</p>
+                    <span data-translate-key="testimonial_author_6">- Roberto Martínez</span>
+                </div>
+                <!-- Duplicados para efecto infinito -->
+                <div class="testimonio">
+                    <img src="img/fotocliente1.jpg" alt="Foto del cliente 1" class="testimonio-img">
+                    <p data-translate-key="testimonial_1">"J-Bank me ayudó a cumplir mis metas de ahorro. ¡Excelente
+                        atención!"</p>
+                    <span data-translate-key="testimonial_author_1">- Ana López</span>
+                </div>
+                <div class="testimonio">
+                    <img src="img/fotocliente2.jpg" alt="Foto del cliente 2" class="testimonio-img">
+                    <p data-translate-key="testimonial_2">"La app es súper fácil de usar y muy segura."</p>
+                    <span data-translate-key="testimonial_author_2">- Carlos Méndez</span>
+                </div>
+
+
+                <div class="testimonio">
+                    <img src="img/fotocliente5.jpg" alt="Foto del cliente 5" class="testimonio-img">
+                    <p data-translate-key="testimonial_5">"Las tasas de interés son muy competitivas, me encanta."</p>
+                    <span data-translate-key="testimonial_author_5">- María García</span>
+                </div>
+                <div class="testimonio">
+                    <img src="img/fotocliente6.jpg" alt="Foto del cliente 6" class="testimonio-img">
+                    <p data-translate-key="testimonial_6">"La atención en sucursal es rápida y eficiente."</p>
+                    <span data-translate-key="testimonial_author_6">- Roberto Martínez</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTICIAS Y BLOG -->
+    <section class="noticias">
+        <h2 data-translate-key="news_blog_section">Noticias y Blog</h2>
+        <div class="noticias-grid">
+            <div class="noticia-card">
+                <img src="img/historialcrediticio.jpg" alt="Imagen de la noticia 1">
+                <h3 data-translate-key="news_1_title">Consejos para mejorar tu historial crediticio</h3>
+                <span class="fecha">10/06/2025</span>
+                <p data-translate-key="news_1_desc">Descubre cómo mantener un buen score y acceder a mejores productos
+                    financieros.</p>
+                <a href="#" class="btn-leer" data-translate-key="read_more">Leer más</a>
+            </div>
+            <div class="noticia-card">
+                <img src="img/cuentaonline.jpg" alt="Imagen de la noticia 2">
+                <h3 data-translate-key="news_2_title">¡Nueva sucursal digital!</h3>
+                <span class="fecha">05/06/2025</span>
+                <p data-translate-key="news_2_desc">Ahora puedes hacer todos tus trámites desde casa, sin filas ni
+                    esperas.</p>
+                <a href="#" class="btn-leer" data-translate-key="read_more">Leer más</a>
+            </div>
+            <div class="noticia-card">
+                <img src="img/fondos-mutuos.jpg" alt="Imagen de la noticia 3">
+                <h3 data-translate-key="news_3_title">¿Por qué invertir en fondos mutuos?</h3>
+                <span class="fecha">01/06/2025</span>
+                <p data-translate-key="news_3_desc">Te explicamos los beneficios y cómo empezar a invertir de forma
+                    segura.</p>
+                <a href="#" class="btn-leer" data-translate-key="read_more">Leer más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEGURIDAD -->
+    <section class="seguridad">
+        <h2 data-translate-key="security_trust">Seguridad y Confianza</h2>
+        <div class="seguridad-grid">
+            <div class="seguridad-item">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="20" fill="#e6f7ff" />
+                    <path d="M12 20v-4a8 8 0 0116 0v4" stroke="#0077b6" stroke-width="2" />
+                    <rect x="12" y="20" width="16" height="10" rx="3" stroke="#0077b6" stroke-width="2" />
+                </svg>
+                <h3 data-translate-key="anti_fraud">Antifraude</h3>
+                <p data-translate-key="anti_fraud_desc">Protegemos tus datos con tecnología de punta y monitoreo 24/7.
+                </p>
+            </div>
+            <div class="seguridad-item">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="20" fill="#e6f7ff" />
+                    <path d="M20 12v16M12 20h16" stroke="#00b894" stroke-width="2" />
+                </svg>
+                <h3 data-translate-key="certifications">Certificaciones</h3>
+                <p data-translate-key="certifications_desc">SSL, ISO y más. Cumplimos con los más altos estándares
+                    internacionales.</p>
+            </div>
+            <div class="seguridad-item">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <rect x="8" y="14" width="24" height="12" rx="3" fill="#e6f7ff" stroke="#ffd700" stroke-width="2" />
+                    <rect x="12" y="22" width="6" height="2" fill="#ffd700" />
+                </svg>
+                <h3 data-translate-key="tips">Consejos</h3>
+                <p data-translate-key="tips_desc">Aprende a protegerte de fraudes y a navegar seguro en internet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENCIA Y TARIFAS -->
+    <section class="tarifas">
+        <h2 data-translate-key="transparency_fees">Transparencia y Tarifas</h2>
+        <div class="tarifas-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-translate-key="product">Producto</th>
+                        <th data-translate-key="fee">Tarifa</th>
+                        <th data-translate-key="download">Descargar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-translate-key="savings_account_fee">Cuenta de ahorro</td>
+                        <td>L 2.00 mensual</td>
+                        <td><a href="tarifa-ahorro.pdf" download data-translate-key="pdf_download">PDF</a></td>
+                    </tr>
+                    <tr>
+                        <td data-translate-key="credit_card_fee">Tarjeta de crédito</td>
+                        <td>L 25.00 anual</td>
+                        <td><a href="tarifa-tarjeta.pdf" download data-translate-key="pdf_download">PDF</a></td>
+                    </tr>
+                    <tr>
+                        <td data-translate-key="personal_loan_fee">Préstamo personal</td>
+                        <td>Desde 12% anual</td>
+                        <td><a href="tarifa-prestamo.pdf" download data-translate-key="pdf_download">PDF</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="tarifas-links">
+            <a href="#" data-translate-key="privacy_policy">Política de privacidad</a> |
+            <a href="#" data-translate-key="terms_conditions">Términos y condiciones</a>
+        </div>
+    </section>
+
+    <!-- MAPA Y CONTACTO -->
+    <section class="contacto">
+        <h2 data-translate-key="find_branch">Encuentra tu sucursal</h2>
+        <div class="contacto-flex">
+            <div class="contacto-info">
+                <form action="process_contacto.php" method="POST">
+                    <input type="text" name="nombre" placeholder="Nombre" required
+                        data-translate-key="name_placeholder">
+                    <input type="email" name="correo" placeholder="Correo" required
+                        data-translate-key="email_placeholder">
+                    <textarea name="mensaje" placeholder="Mensaje" required
+                        data-translate-key="message_placeholder"></textarea>
+                    <button type="submit" data-translate-key="send_button">Enviar</button>
+                </form>
+                <div class="contacto-datos">
+                    <p>
+                        <svg width="20" height="20" style="vertical-align:middle;margin-right:6px;" fill="#002B5C"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z" />
+                        </svg>
+                        <strong>Teléfono:</strong> +504 2216-0000
+                    </p>
+                    <p>
+                        <svg width="20" height="20" style="vertical-align:middle;margin-right:6px;" fill="#002B5C"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 20V8.99l8 6.99 8-6.99V20H4z" />
+                        </svg>
+                        <strong>Correo:</strong> contacto@jbank.com
+                    </p>
+                    <p>
+                        <svg width="20" height="20" style="vertical-align:middle;margin-right:6px;" fill="#002B5C"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" />
+                        </svg>
+                        <strong>Dirección:</strong> Avenida La Paz, Edificio J-Bank, Tegucigalpa, Honduras
+                    </p>
+                    <p>
+                        <svg width="20" height="20" style="vertical-align:middle;margin-right:6px;" fill="#002B5C"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M17.472 14.382c-1.529 0-3.018-.246-4.472-.729a1 1 0 00-1.01.242l-2.2 2.2c-2.83-1.48-5.12-3.77-6.6-6.6l2.2-2.2a1 1 0 00.242-1.01A15.053 15.053 0 013.618 6.53a1 1 0 00-1.01-.242l-2.2 2.2C.246 8.982 0 10.471 0 12c0 6.627 5.373 12 12 12 1.529 0 3.018-.246 4.472-.729a1 1 0 00.242-1.01l-2.2-2.2a1 1 0 00-1.01-.242z" />
+                        </svg>
+                        <strong>WhatsApp:</strong> +504 9876-5432
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: FOOTER -->
+    <footer class="footer-new">
+        <div class="container footer-new-flex">
+            <div class="footer-new-links">
+                <h3 data-translate-key="quick_links_title">Enlaces rápidos</h3>
+                <ul>
+                    <li><a href="#hero" data-translate-key="inicio">Inicio</a></li>
+                    <li><a href="#servicios-modal" data-translate-key="services_link">Servicios</a></li>
+                    <li><a href="#prestamo-modal" data-translate-key="loans_link">Préstamos</a></li>
+                    <li><a href="#contacto" data-translate-key="contact_link">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-new-social">
+                <h3 data-translate-key="social_networks_title">Redes sociales</h3>
+                <ul>
+                    <li><a href="#" title="Facebook">Facebook</a></li>
+                    <li><a href="#" title="Instagram">Instagram</a></li>
+                    <li><a href="#" title="X (Twitter)">X</a></li>
+                </ul>
+            </div>
+            <div class="footer-new-legal">
+                <a href="#" data-translate-key="privacy_notice">Aviso de privacidad</a>
+                <a href="#" data-translate-key="online_security">Seguridad en línea</a>
+            </div>
+        </div>
+        <div class="footer-new-copy">
+            <span data-translate-key="copyright_new">Copyright © 2025 J-Bank</span>
+        </div>
+    </footer>
+
+    <!-- MODALES -->
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 data-translate-key="login_title">Iniciar Sesión</h2>
+            <form>
+                <input type="text" placeholder="Usuario o DNI" required data-translate-key="username_dni_placeholder">
+                <input type="password" placeholder="Contraseña" required data-translate-key="password_placeholder">
+                <button type="submit" data-translate-key="login_button">Ingresar</button>
+                <p style="text-align: center; margin-top: 1em;">
+                    <a href="#" style="color: var(--silver);" data-translate-key="forgot_password">¿Olvidaste tu
+                        contraseña?</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Préstamo -->
+    <div id="prestamo-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 data-translate-key="loan_request_title">Solicitud de Préstamo</h2>
+            <form action="process_solicitud_prestamo.php" method="POST">
+                <input type="text" name="nombre_completo" placeholder="Nombre completo" required
+                    data-translate-key="full_name_placeholder">
+                <input type="email" name="correo_electronico" placeholder="Correo electrónico" required
+                    data-translate-key="email_placeholder_modal">
+                <input type="tel" name="telefono" placeholder="Teléfono" required
+                    data-translate-key="phone_placeholder">
+                <select name="tipo_prestamo" required data-translate-key="loan_type_select">
+                    <option value="" data-translate-key="select_loan_type">Tipo de préstamo</option>
+                    <option value="personal" data-translate-key="personal_loan_option">Préstamo Personal</option>
+                    <option value="hipotecario" data-translate-key="mortgage_loan_option">Préstamo Hipotecario</option>
+                    <option value="auto" data-translate-key="auto_loan_option">Préstamo Auto</option>
+                </select>
+                <input type="number" name="monto_solicitado" placeholder="Monto solicitado" required
+                    data-translate-key="amount_requested_placeholder">
+                <input type="number" name="plazo_meses" placeholder="Plazo en meses" required
+                    data-translate-key="term_months_placeholder">
+                <button type="submit" data-translate-key="submit_loan_request">Solicitar Préstamo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Servicios -->
+    <div id="servicios-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 data-translate-key="online_services_title">Servicios en Línea</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em;">
+                <div class="servicio-item">
+                    <h3 data-translate-key="transfers_title">Transferencias</h3>
+                    <p data-translate-key="transfers_desc">Realiza transferencias entre cuentas propias o a terceros.
+                    </p>
+                    <button onclick="abrirFormularioTransferencias()"
+                        data-translate-key="access_button">Acceder</button>
+                </div>
+                <div class="servicio-item">
+                    <h3 data-translate-key="bill_payment_title">Pago de Servicios</h3>
+                    <p data-translate-key="bill_payment_desc">Paga tus servicios públicos y privados.</p>
+                    <button onclick="abrirFormularioPagoServicios()" data-translate-key="access_button">Acceder</button>
+                </div>
+                <div class="servicio-item">
+                    <h3 data-translate-key="account_statement_title">Estado de Cuenta</h3>
+                    <p data-translate-key="account_statement_desc">Consulta tus movimientos y saldos.</p>
+                    <button onclick="abrirFormularioEstadoCuenta()" data-translate-key="access_button">Acceder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORMULARIOS DE FACTURACIÓN PARA SERVICIOS -->
+
+    <!-- Formulario de Facturación para Transferencias -->
+    <div id="formulario-transferencias" class="modal">
+        <div class="modal-content factura-form-content">
+            <button class="modal-close" onclick="cerrarFormularioTransferencias()">&times;</button>
+            <h2>🧾 Facturación de Transferencias</h2>
+            <form id="formTransferencias" class="factura-form-servicio">
+                <div class="form-section">
+                    <h3>📋 Información del Cliente</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre_transferencia">Nombre Completo <span class="required">*</span></label>
+                            <input type="text" id="nombre_transferencia" name="nombre_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dni_transferencia">DNI/Número de Identificación <span
+                                    class="required">*</span></label>
+                            <input type="text" id="dni_transferencia" name="dni_cliente" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email_transferencia">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email_transferencia" name="email_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono_transferencia">Teléfono <span class="required">*</span></label>
+                            <input type="tel" id="telefono_transferencia" name="telefono_cliente" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💸 Detalles de la Transferencia</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cuenta_origen">Cuenta de Origen <span class="required">*</span></label>
+                            <input type="text" id="cuenta_origen" name="cuenta_origen"
+                                placeholder="Número de cuenta origen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cuenta_destino">Cuenta de Destino <span class="required">*</span></label>
+                            <input type="text" id="cuenta_destino" name="cuenta_destino"
+                                placeholder="Número de cuenta destino" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo_transferencia">Tipo de Transferencia <span
+                                    class="required">*</span></label>
+                            <select id="tipo_transferencia" name="tipo_servicio" required>
+                                <option value="">Seleccione el tipo</option>
+                                <option value="transferencia_propia">Entre Cuentas Propias</option>
+                                <option value="transferencia_terceros">A Terceros</option>
+                                <option value="transferencia_internacional">Internacional</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha_transferencia">Fecha de Transferencia <span
+                                    class="required">*</span></label>
+                            <input type="date" id="fecha_transferencia" name="fecha_servicio" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monto_transferencia">Monto a Transferir (L.) <span
+                                    class="required">*</span></label>
+                            <input type="number" id="monto_transferencia" name="monto_principal" step="0.01" min="0"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="comision_transferencia">Comisión por Transferencia (L.)</label>
+                            <input type="number" id="comision_transferencia" name="comision" step="0.01" min="0"
+                                value="25.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="concepto_transferencia">Concepto de la Transferencia <span
+                                class="required">*</span></label>
+                        <textarea id="concepto_transferencia" name="descripcion_servicio" required
+                            placeholder="Describa el motivo de la transferencia..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generar-factura">🧾 Generar Factura de Transferencia</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Formulario de Facturación para Pago de Servicios -->
+    <div id="formulario-pago-servicios" class="modal">
+        <div class="modal-content factura-form-content">
+            <button class="modal-close" onclick="cerrarFormularioPagoServicios()">&times;</button>
+            <h2>🧾 Facturación de Pago de Servicios</h2>
+            <form id="formPagoServicios" class="factura-form-servicio">
+                <div class="form-section">
+                    <h3>📋 Información del Cliente</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre_pago">Nombre Completo <span class="required">*</span></label>
+                            <input type="text" id="nombre_pago" name="nombre_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dni_pago">DNI/Número de Identificación <span class="required">*</span></label>
+                            <input type="text" id="dni_pago" name="dni_cliente" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email_pago">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email_pago" name="email_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono_pago">Teléfono <span class="required">*</span></label>
+                            <input type="tel" id="telefono_pago" name="telefono_cliente" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💡 Detalles del Servicio a Pagar</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo_servicio_pago">Tipo de Servicio <span class="required">*</span></label>
+                            <select id="tipo_servicio_pago" name="tipo_servicio" required>
+                                <option value="">Seleccione el servicio</option>
+                                <option value="energia_electrica">Energía Eléctrica</option>
+                                <option value="agua_potable">Agua Potable</option>
+                                <option value="telefonia">Telefonía</option>
+                                <option value="internet">Internet</option>
+                                <option value="cable_tv">Cable TV</option>
+                                <option value="impuestos_municipales">Impuestos Municipales</option>
+                                <option value="seguro_vehicular">Seguro Vehicular</option>
+                                <option value="otros">Otros Servicios</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="numero_servicio">Número de Servicio/Contrato</label>
+                            <input type="text" id="numero_servicio" name="numero_cuenta"
+                                placeholder="Número de servicio o contrato">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monto_servicio">Monto del Servicio (L.) <span class="required">*</span></label>
+                            <input type="number" id="monto_servicio" name="monto_principal" step="0.01" min="0"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="comision_pago">Comisión por Pago (L.)</label>
+                            <input type="number" id="comision_pago" name="comision" step="0.01" min="0" value="15.00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha_pago">Fecha de Pago <span class="required">*</span></label>
+                            <input type="date" id="fecha_pago" name="fecha_servicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="vencimiento_pago">Fecha de Vencimiento</label>
+                            <input type="date" id="vencimiento_pago" name="fecha_vencimiento">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion_pago">Descripción del Pago <span class="required">*</span></label>
+                        <textarea id="descripcion_pago" name="descripcion_servicio" required
+                            placeholder="Describa el servicio que está pagando..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generar-factura">🧾 Generar Factura de Pago</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Formulario de Facturación para Estado de Cuenta -->
+    <div id="formulario-estado-cuenta" class="modal">
+        <div class="modal-content factura-form-content">
+            <button class="modal-close" onclick="cerrarFormularioEstadoCuenta()">&times;</button>
+            <h2>🧾 Facturación de Estado de Cuenta</h2>
+            <form id="formEstadoCuenta" class="factura-form-servicio">
+                <div class="form-section">
+                    <h3>📋 Información del Cliente</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre_estado">Nombre Completo <span class="required">*</span></label>
+                            <input type="text" id="nombre_estado" name="nombre_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dni_estado">DNI/Número de Identificación <span class="required">*</span></label>
+                            <input type="text" id="dni_estado" name="dni_cliente" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email_estado">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="email_estado" name="email_cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono_estado">Teléfono <span class="required">*</span></label>
+                            <input type="tel" id="telefono_estado" name="telefono_cliente" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>🏦 Detalles de la Cuenta</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipo_cuenta_estado">Tipo de Cuenta <span class="required">*</span></label>
+                            <select id="tipo_cuenta_estado" name="tipo_servicio" required>
+                                <option value="">Seleccione el tipo de cuenta</option>
+                                <option value="cuenta_ahorro">Cuenta de Ahorro</option>
+                                <option value="cuenta_corriente">Cuenta Corriente</option>
+                                <option value="cuenta_empresarial">Cuenta Empresarial</option>
+                                <option value="cuenta_joven">Cuenta Joven</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="numero_cuenta_estado">Número de Cuenta <span class="required">*</span></label>
+                            <input type="text" id="numero_cuenta_estado" name="numero_cuenta"
+                                placeholder="Número de cuenta" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="periodo_estado">Período del Estado <span class="required">*</span></label>
+                            <input type="text" id="periodo_estado" name="periodo_facturacion"
+                                placeholder="Ej: Enero 2025" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="comision_estado">Comisión por Estado (L.)</label>
+                            <input type="number" id="comision_estado" name="comision" step="0.01" min="0" value="10.00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha_estado">Fecha del Estado <span class="required">*</span></label>
+                            <input type="date" id="fecha_estado" name="fecha_servicio" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="saldo_actual">Saldo Actual (L.)</label>
+                            <input type="number" id="saldo_actual" name="saldo_actual" step="0.01" min="0"
+                                placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcion_estado">Descripción del Servicio <span class="required">*</span></label>
+                        <textarea id="descripcion_estado" name="descripcion_servicio" required
+                            placeholder="Describa el servicio de estado de cuenta..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generar-factura">🧾 Generar Factura de Estado</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Factura Generada -->
+    <div id="facturaModal" class="modal">
+        <div class="modal-content factura-form-content">
+            <div class="modal-header">
+                <h2>🧾 Factura Generada</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="facturaContent" class="factura-html">
+                    <!-- Aquí se mostrará la factura -->
+                </div>
+                <div class="factura-actions">
+                    <button class="btn-action btn-print" onclick="imprimirFactura()">
+                        🖨️ Imprimir
+                    </button>
+                    <button class="btn-action btn-download" onclick="descargarFactura()">
+                        💾 Descargar HTML
+                    </button>
+                    <button class="btn-action btn-close" onclick="closeModal()">
+                        ❌ Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Nosotros -->
+    <div id="nosotros-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2 data-translate-key="about_us_title">Sobre Nosotros</h2>
+            <div style="text-align: center;">
+                <img src="img/logo.png" alt="Logo del banco" style="max-width: 200px; margin-bottom: 1em;">
+                <p data-translate-key="about_us_desc">Somos una institución financiera comprometida con el desarrollo de
+                    nuestros clientes y el país.</p>
+                <div style="margin-top: 2em;">
+                    <h3 data-translate-key="our_mission_title">Nuestra Misión</h3>
+                    <p data-translate-key="our_mission_desc">Proporcionar soluciones financieras innovadoras y
+                        accesibles.</p>
+                    <h3 data-translate-key="our_vision_title">Nuestra Visión</h3>
+                    <p data-translate-key="our_vision_desc">Ser el banco líder en innovación y servicio al cliente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES DE PRODUCTOS DESTACADOS -->
+    <!-- Modal Solicitar Tarjeta -->
+    <div id="modal-tarjeta" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Solicitar tarjeta</h2>
+            <form id="form-tarjeta" action="process_tarjeta.php" method="POST">
+                <input type="text" name="nombre_completo" placeholder="Nombre completo" required>
+                <input type="email" name="correo_electronico" placeholder="Correo electrónico" required>
+                <input type="tel" name="telefono" placeholder="Teléfono" required>
+                <select name="tipo_tarjeta" required>
+                    <option value="">Tipo de tarjeta</option>
+                    <option value="credito">Crédito</option>
+                    <option value="debito">Débito</option>
+                </select>
+                <button type="submit">Enviar solicitud</button>
+            </form>
+        </div>
+    </div>
+    <!-- Modal Abrir Cuenta -->
+    <div id="modal-cuenta" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Abrir cuenta</h2>
+            <form id="form-cuenta" action="process_cuenta.php" method="POST">
+                <input type="text" name="nombre_completo" placeholder="Nombre completo" required>
+                <input type="email" name="correo_electronico" placeholder="Correo electrónico" required>
+                <input type="tel" name="telefono" placeholder="Teléfono" required>
+                <select name="tipo_cuenta" required>
+                    <option value="">Tipo de cuenta</option>
+                    <option value="ahorro">Ahorro</option>
+                    <option value="corriente">Corriente</option>
+                </select>
+                <button type="submit">Enviar solicitud</button>
+            </form>
+        </div>
+    </div>
+    <!-- Modal Activar Banca en Línea -->
+    <div id="modal-banca" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Activar banca en línea</h2>
+            <ol style="text-align:left;">
+                <li>Descarga nuestra app o ingresa a la web.</li>
+                <li>Haz clic en "Registrarse" y completa tus datos.</li>
+                <li>Verifica tu identidad con tu correo o teléfono.</li>
+                <li>¡Listo! Ya puedes iniciar sesión y disfrutar de la banca en línea.</li>
+            </ol>
+            <button onclick="window.location.href='#'">Iniciar sesión</button>
+        </div>
+    </div>
+    <!-- Modal Simular Crédito -->
+    <div id="modal-credito" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Simular crédito</h2>
+            <form id="form-credito" action="process_simulacion_credito.php" method="POST">
+                <input type="number" name="monto_solicitado" placeholder="Monto solicitado" required>
+                <input type="number" name="plazo_meses" placeholder="Plazo en meses" required>
+                <input type="number" name="ingresos_mensuales" placeholder="Ingresos mensuales" required>
+                <div id="resultado-cuota" style="margin:1em 0;"></div>
+                <button type="submit">Solicitar crédito</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Transferencias -->
+    <div id="modal-transferencias" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Realizar Transferencia</h2>
+            <form id="form-transferencias" action="#" method="POST">
+                <input type="text" name="cuenta_origen" placeholder="Número de cuenta de origen" required>
+                <input type="text" name="cuenta_destino" placeholder="Número de cuenta de destino" required>
+                <input type="number" name="monto_transferencia" placeholder="Monto" required>
+                <textarea name="concepto_transferencia" placeholder="Concepto (opcional)"></textarea>
+                <button type="submit">Transferir</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Pago de Servicios -->
+    <div id="modal-pagos" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Pago de Servicios</h2>
+            <form id="form-pagos" action="#" method="POST">
+                <select name="tipo_servicio" required>
+                    <option value="">Seleccionar Servicio</option>
+                    <option value="electricidad">Electricidad</option>
+                    <option value="agua">Agua</option>
+                    <option value="telefono">Teléfono</option>
+                    <option value="internet">Internet</option>
+                </select>
+                <input type="text" name="numero_referencia" placeholder="Número de referencia/cliente" required>
+                <input type="number" name="monto_pago" placeholder="Monto a pagar" required>
+                <button type="submit">Pagar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>raufg ESR

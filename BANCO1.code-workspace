@@ -1,0 +1,29 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../SG"
+		},
+		{
+			"path": "../../../Users/lizzy/Downloads/SitioAspNetVB_ConSolucion (2) - copia"
+		},
+		{
+			"path": "../EstilosCssF"
+		},
+		{
+			"path": "../SALUDO"
+		},
+		{
+			"path": "../CRUDPYTHON"
+		},
+		{
+			"path": "../misitiof"
+		}
+	],
+	"settings": {
+		"liveServer.settings.port": 5501,
+		"liveServer.settings.multiRootWorkspaceName": "SG"
+	}
+}

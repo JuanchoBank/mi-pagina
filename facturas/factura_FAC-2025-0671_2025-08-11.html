@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura FAC-2025-0671 - J-Bank</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px;
+            background: white;
+        }
+        .factura-header { 
+            text-align: center; 
+            margin-bottom: 2rem; 
+            padding-bottom: 1rem; 
+            border-bottom: 3px solid #002B5C; 
+        }
+        .factura-logo { 
+            max-width: 150px; 
+            height: auto; 
+            margin-bottom: 1rem; 
+        }
+        .factura-title { 
+            font-size: 2rem; 
+            color: #002B5C; 
+            margin: 0; 
+        }
+        .factura-subtitle { 
+            color: #0077b6; 
+            font-size: 1.1rem; 
+            margin: 0.5rem 0; 
+        }
+        .factura-info { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 2rem; 
+            margin-bottom: 2rem; 
+        }
+        .info-section h3 { 
+            color: #002B5C; 
+            border-bottom: 2px solid #0077b6; 
+            padding-bottom: 0.5rem; 
+            margin-bottom: 1rem; 
+        }
+        .info-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 0.5rem; 
+        }
+        .info-label { 
+            font-weight: bold; 
+            color: #0077b6; 
+        }
+        .conceptos-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 2rem 0; 
+        }
+        .conceptos-table th { 
+            background: #002B5C; 
+            color: white; 
+            padding: 1rem; 
+            text-align: left; 
+        }
+        .conceptos-table td { 
+            padding: 1rem; 
+            border-bottom: 1px solid #ddd; 
+        }
+        .conceptos-table tr:nth-child(even) { 
+            background: #f8f9fa; 
+        }
+        .total-row { 
+            background: #002B5C !important; 
+            color: white; 
+            font-weight: bold; 
+        }
+        .factura-footer { 
+            text-align: center; 
+            margin-top: 2rem; 
+            padding-top: 1rem; 
+            border-top: 1px solid #ddd; 
+            color: #666; 
+        }
+        @media print {
+            body { margin: 0; padding: 15px; }
+            .factura-header { page-break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="factura-header">
+        <img src="img/logo.png" alt="J-Bank Logo" class="factura-logo">
+        <h1 class="factura-title">FACTURA BANCARIA</h1>
+        <p class="factura-subtitle">Tu banco, tu confianza</p>
+        <p>Avenida La Paz, Edificio J-Bank<br>
+        Tegucigalpa, Honduras<br>
+        Tel: +504 2216-0000 | Email: contacto@jbank.com</p>
+    </div>
+    
+    <div class="factura-info">
+        <div class="info-section">
+            <h3>📋 Información de la Factura</h3>
+            <div class="info-row">
+                <span class="info-label">Número de Factura:</span>
+                <span>FAC-2025-0671</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Fecha de Emisión:</span>
+                <span>11/08/2025</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Fecha de Servicio:</span>
+                <span>11/08/2025</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Período:</span>
+                <span>Marzo 2025</span>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>👤 Información del Cliente</h3>
+            <div class="info-row">
+                <span class="info-label">Nombre:</span>
+                <span>Josseline Godoy</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">DNI:</span>
+                <span>0508200700354</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span>josse@gmail.com</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Teléfono:</span>
+                <span>90982312</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Dirección:</span>
+                <span>El Tigre</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-section">
+        <h3>💳 Información del Servicio</h3>
+        <div class="info-row">
+            <span class="info-label">Tipo de Servicio:</span>
+            <span>Prestamo Hipotecario</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Número de Cuenta:</span>
+            <span>0380248139408</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Descripción:</span>
+            <span>Prestamo para construir hogar</span>
+        </div>
+    </div>
+    
+    <table class="conceptos-table">
+        <thead>
+            <tr>
+                <th>Concepto</th>
+                <th>Monto (L.)</th>
+                <th>Total (L.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Monto Principal</td>
+                <td>L. 2,000.00</td>
+                <td>L. 2,000.00</td>
+            </tr>
+            <tr>
+                <td>Comisión</td>
+                <td>L. 20.00</td>
+                <td>L. 20.00</td>
+            </tr>
+            <tr>
+                <td>Impuestos</td>
+                <td>L. 15.00</td>
+                <td>L. 15.00</td>
+            </tr>
+            <tr class="total-row">
+                <td><strong>TOTAL</strong></td>
+                <td></td>
+                <td><strong>L. 2,035.00</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="info-section">
+        <h3>📝 Información Adicional</h3>
+        <div class="info-row">
+            <span class="info-label">Método de Pago:</span>
+            <span>Efectivo</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Estado del Pago:</span>
+            <span>Pagado</span>
+        </div>
+    </div>
+    
+    <div class="factura-footer">
+        <p><strong>Esta factura es un documento oficial de J-Bank.</strong><br>
+        Para cualquier consulta, contacte a nuestro servicio al cliente al +504 2216-0000 o envíe un correo a contacto@jbank.com</p>
+        <p><strong>¡Gracias por confiar en J-Bank!</strong></p>
+    </div>
+</body>
+</html>

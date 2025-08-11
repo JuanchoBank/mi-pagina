@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo del Sistema de Facturación - J-Bank</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #002B5C, #0077b6);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            margin: 1rem 0 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .section h2 {
+            color: #002B5C;
+            border-bottom: 3px solid #0077b6;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #0077b6;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: #002B5C;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        
+        .btn-demo {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+        
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .steps {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            counter-increment: step-counter;
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #0077b6;
+            position: relative;
+        }
+        
+        .step::before {
+            content: counter(step-counter);
+            background: #0077b6;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: absolute;
+            left: -17px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .step h3 {
+            color: #002B5C;
+            margin-top: 0;
+            margin-left: 1rem;
+        }
+        
+        .step p {
+            margin-left: 1rem;
+            color: #666;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 1px solid #ffc107;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .highlight h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .highlight p {
+            color: #856404;
+            margin-bottom: 0;
+        }
+        
+        .footer {
+            background: #002B5C;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧾 Sistema de Facturación J-Bank</h1>
+            <p>Sistema completo de generación de facturas bancarias en HTML</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🚀 Características Principales</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📝 Formulario Completo</h3>
+                        <p>Formulario intuitivo con validación en tiempo real para capturar toda la información necesaria del cliente y del servicio.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💻 Generación HTML</h3>
+                        <p>Las facturas se generan en formato HTML moderno y responsive, perfecto para visualización web y impresión.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🖨️ Impresión Optimizada</h3>
+                        <p>Funcionalidad de impresión integrada que optimiza el diseño para impresoras y PDF.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>💾 Descarga HTML</h3>
+                        <p>Descarga directa de la factura en formato HTML para uso offline o envío por correo.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📱 Diseño Responsive</h3>
+                        <p>Interfaz adaptativa que funciona perfectamente en dispositivos móviles y de escritorio.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔒 Validación Robusta</h3>
+                        <p>Sistema de validación completo que asegura la integridad de los datos antes de generar la factura.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📋 Cómo Funciona</h2>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Completar el Formulario</h3>
+                        <p>El usuario llena todos los campos requeridos del formulario de facturación, incluyendo información del cliente, servicio y montos.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Validación Automática</h3>
+                        <p>El sistema valida en tiempo real que todos los campos obligatorios estén completos y que los datos sean válidos.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Generación de Factura</h3>
+                        <p>Al hacer clic en "Generar Factura HTML", el sistema procesa los datos y crea una factura profesional en formato HTML.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Visualización en Panel</h3>
+                        <p>La factura se muestra en un panel modal elegante que permite revisar todos los detalles antes de proceder.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Impresión y Descarga</h3>
+                        <p>El usuario puede imprimir la factura directamente o descargarla como archivo HTML para uso posterior.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Beneficios del Sistema</h2>
+                <div class="highlight">
+                    <h4>✅ Ventajas Clave</h4>
+                    <p><strong>Profesional:</strong> Diseño corporativo que refleja la imagen del banco<br>
+                    <strong>Eficiente:</strong> Generación instantánea sin necesidad de software adicional<br>
+                    <strong>Accesible:</strong> Funciona en cualquier navegador moderno<br>
+                    <strong>Personalizable:</strong> Fácil de adaptar a diferentes necesidades del banco</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🔧 Tecnologías Utilizadas</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>🌐 Frontend</h3>
+                        <p>HTML5, CSS3, JavaScript ES6+ con diseño responsive y moderno.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⚙️ Backend</h3>
+                        <p>PHP para procesamiento del servidor y generación de facturas.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📊 Base de Datos</h3>
+                        <p>Almacenamiento de facturas en archivos HTML para fácil acceso y respaldo.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🎨 Diseño</h3>
+                        <p>CSS Grid y Flexbox para layouts modernos y compatibles con todos los dispositivos.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section" style="text-align: center;">
+                <h2>🚀 Probar el Sistema</h2>
+                <p>¿Listo para generar tu primera factura? Haz clic en el botón de abajo para acceder al formulario de facturación.</p>
+                <a href="formulario_factura.html" class="btn-demo">🧾 Generar Factura</a>
+            </div>
+            
+            <div class="section">
+                <h2>📞 Soporte y Contacto</h2>
+                <div class="highlight">
+                    <h4>💬 ¿Necesitas Ayuda?</h4>
+                    <p>Si tienes alguna pregunta sobre el sistema de facturación o necesitas asistencia técnica, no dudes en contactarnos:<br>
+                    <strong>Teléfono:</strong> +504 2216-0000<br>
+                    <strong>Email:</strong> soporte@jbank.com<br>
+                    <strong>Horario:</strong> Lunes a Viernes 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2025 J-Bank. Sistema de Facturación Bancaria. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Funciones</title>
+</head>
+<body>
+    <h1>Test de Funciones JavaScript</h1>
+    
+    <button onclick="testFunction()">Test Función Simple</button>
+    <button onclick="abrirFormularioTransferencias()">Test Transferencias</button>
+    <button onclick="abrirFormularioPagoServicios()">Test Pago Servicios</button>
+    <button onclick="abrirFormularioEstadoCuenta()">Test Estado Cuenta</button>
+    
+    <div id="resultado"></div>
+    
+    <script>
+        function testFunction() {
+            document.getElementById('resultado').innerHTML = '✅ Función simple funciona';
+            console.log('Función simple ejecutada');
+        }
+        
+        // Función global para cerrar modales
+        function cerrarModales() {
+            console.log('🔒 Cerrando todos los modales...');
+            const modales = document.querySelectorAll('.modal');
+            console.log('Modales encontrados:', modales.length);
+            
+            modales.forEach((modal, index) => {
+                console.log(`Cerrando modal ${index + 1}:`, modal.id || 'sin ID');
+                modal.style.display = 'none';
+            });
+            
+            document.body.style.overflow = 'auto';
+            console.log('✅ Todos los modales cerrados');
+        }
+
+        // Función global para mostrar modal
+        function mostrarModal(id) {
+            console.log('🔓 Intentando mostrar modal:', id);
+            const modal = document.getElementById(id);
+            console.log('Modal encontrado:', modal);
+            
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                console.log('✅ Modal mostrado:', id);
+            } else {
+                console.error('❌ No se encontró el modal:', id);
+            }
+        }
+
+        // Función para abrir formulario de transferencias
+        function abrirFormularioTransferencias() {
+            console.log('=== FUNCIÓN EJECUTADA: abrirFormularioTransferencias ===');
+            console.log('Cerrando modales...');
+            cerrarModales(); // Cerrar todos los modales primero
+            
+            console.log('Buscando formulario de transferencias...');
+            const formularioModal = document.getElementById('formulario-transferencias');
+            console.log('Formulario encontrado:', formularioModal);
+            
+            if (formularioModal) {
+                console.log('Abriendo formulario...');
+                formularioModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Establecer fecha actual por defecto
+                const fechaInput = document.getElementById('fecha_transferencia');
+                if (fechaInput) {
+                    fechaInput.value = new Date().toISOString().split('T')[0];
+                    console.log('Fecha establecida:', fechaInput.value);
+                } else {
+                    console.error('No se encontró el campo de fecha');
+                }
+                
+                console.log('✅ Formulario de transferencias abierto exitosamente');
+                document.getElementById('resultado').innerHTML = '✅ Formulario de transferencias abierto';
+            } else {
+                console.error('❌ No se encontró el formulario de transferencias');
+                console.log('Elementos con ID formulario-transferencias:', document.querySelectorAll('#formulario-transferencias'));
+                document.getElementById('resultado').innerHTML = '❌ No se encontró el formulario de transferencias';
+            }
+        }
+
+        // Función para abrir formulario de pago de servicios
+        function abrirFormularioPagoServicios() {
+            console.log('=== FUNCIÓN EJECUTADA: abrirFormularioPagoServicios ===');
+            console.log('Cerrando modales...');
+            cerrarModales(); // Cerrar todos los modales primero
+            
+            console.log('Buscando formulario de pago de servicios...');
+            const formularioModal = document.getElementById('formulario-pago-servicios');
+            console.log('Formulario encontrado:', formularioModal);
+            
+            if (formularioModal) {
+                console.log('Abriendo formulario...');
+                formularioModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Establecer fecha actual por defecto
+                const fechaInput = document.getElementById('fecha_pago');
+                if (fechaInput) {
+                    fechaInput.value = new Date().toISOString().split('T')[0];
+                    console.log('Fecha establecida:', fechaInput.value);
+                } else {
+                    console.error('No se encontró el campo de fecha');
+                }
+                
+                console.log('✅ Formulario de pago de servicios abierto exitosamente');
+                document.getElementById('resultado').innerHTML = '✅ Formulario de pago de servicios abierto';
+            } else {
+                console.error('❌ No se encontró el formulario de pago de servicios');
+                console.log('Elementos con ID formulario-pago-servicios:', document.querySelectorAll('#formulario-pago-servicios'));
+                document.getElementById('resultado').innerHTML = '❌ No se encontró el formulario de pago de servicios';
+            }
+        }
+
+        // Función para abrir formulario de estado de cuenta
+        function abrirFormularioEstadoCuenta() {
+            console.log('=== FUNCIÓN EJECUTADA: abrirFormularioEstadoCuenta ===');
+            console.log('Cerrando modales...');
+            cerrarModales(); // Cerrar todos los modales primero
+            
+            console.log('Buscando formulario de estado de cuenta...');
+            const formularioModal = document.getElementById('formulario-estado-cuenta');
+            console.log('Formulario encontrado:', formularioModal);
+            
+            if (formularioModal) {
+                console.log('Abriendo formulario...');
+                formularioModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Establecer fecha actual por defecto
+                const fechaInput = document.getElementById('fecha_estado');
+                if (fechaInput) {
+                    fechaInput.value = new Date().toISOString().split('T')[0];
+                    console.log('Fecha establecida:', fechaInput.value);
+                } else {
+                    console.error('No se encontró el campo de fecha');
+                }
+                
+                console.log('✅ Formulario de estado de cuenta abierto exitosamente');
+                document.getElementById('resultado').innerHTML = '✅ Formulario de estado de cuenta abierto';
+            } else {
+                console.error('❌ No se encontró el formulario de estado de cuenta');
+                console.log('Elementos con ID formulario-estado-cuenta:', document.querySelectorAll('#formulario-estado-cuenta'));
+                document.getElementById('resultado').innerHTML = '❌ No se encontró el formulario de estado de cuenta';
+            }
+        }
+
+        // Test de funciones disponibles
+        console.log('🧪 TEST: Verificando funciones disponibles...');
+        console.log('abrirFormularioTransferencias disponible:', typeof abrirFormularioTransferencias);
+        console.log('abrirFormularioPagoServicios disponible:', typeof abrirFormularioPagoServicios);
+        console.log('abrirFormularioEstadoCuenta disponible:', typeof abrirFormularioEstadoCuenta);
+        console.log('cerrarModales disponible:', typeof cerrarModales);
+        console.log('mostrarModal disponible:', typeof mostrarModal);
+        console.log('🧪 TEST COMPLETADO');
+    </script>
+</body>
+</html>

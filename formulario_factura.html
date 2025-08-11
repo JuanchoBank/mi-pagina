@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Facturación - J-Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .factura-form {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .factura-form h1 {
+            text-align: center;
+            color: #002B5C;
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .form-section h3 {
+            color: #002B5C;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #0077b6;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .btn-generar {
+            background: linear-gradient(135deg, #002B5C, #0077b6);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-generar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .required {
+            color: red;
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-header img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        /* Modal de Factura */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #002B5C, #0077b6);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .factura-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-print {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-download {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-close {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Estilos de la factura HTML */
+        .factura-html {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .factura-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #002B5C;
+        }
+
+        .factura-logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+
+        .factura-title {
+            font-size: 2rem;
+            color: #002B5C;
+            margin: 0;
+        }
+
+        .factura-subtitle {
+            color: #0077b6;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        .factura-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-section h3 {
+            color: #002B5C;
+            border-bottom: 2px solid #0077b6;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #0077b6;
+        }
+
+        .conceptos-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .conceptos-table th {
+            background: #002B5C;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .conceptos-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .conceptos-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .total-row {
+            background: #002B5C !important;
+            color: white;
+            font-weight: bold;
+        }
+
+        .factura-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .factura-form {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+
+            .factura-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .factura-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="factura-form">
+        <div class="logo-header">
+            <img src="img/logo.png" alt="J-Bank Logo">
+        </div>
+
+        <h1>Formulario de Facturación Bancaria</h1>
+
+        <form id="facturaForm">
+            <!-- Información del Cliente -->
+            <div class="form-section">
+                <h3>📋 Información del Cliente</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre_cliente">Nombre Completo <span class="required">*</span></label>
+                        <input type="text" id="nombre_cliente" name="nombre_cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dni_cliente">DNI/Número de Identificación <span class="required">*</span></label>
+                        <input type="text" id="dni_cliente" name="dni_cliente" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email_cliente">Correo Electrónico <span class="required">*</span></label>
+                        <input type="email" id="email_cliente" name="email_cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono_cliente">Teléfono <span class="required">*</span></label>
+                        <input type="tel" id="telefono_cliente" name="telefono_cliente" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="direccion_cliente">Dirección Completa <span class="required">*</span></label>
+                    <textarea id="direccion_cliente" name="direccion_cliente" required></textarea>
+                </div>
+            </div>
+
+            <!-- Información del Servicio -->
+            <div class="form-section">
+                <h3>💳 Información del Servicio</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipo_servicio">Tipo de Servicio <span class="required">*</span></label>
+                        <select id="tipo_servicio" name="tipo_servicio" required>
+                            <option value="">Seleccione un servicio</option>
+                            <option value="cuenta_ahorro">Cuenta de Ahorro</option>
+                            <option value="cuenta_corriente">Cuenta Corriente</option>
+                            <option value="tarjeta_credito">Tarjeta de Crédito</option>
+                            <option value="tarjeta_debito">Tarjeta de Débito</option>
+                            <option value="prestamo_personal">Préstamo Personal</option>
+                            <option value="prestamo_hipotecario">Préstamo Hipotecario</option>
+                            <option value="seguro_vida">Seguro de Vida</option>
+                            <option value="inversion_fondos">Inversión en Fondos</option>
+                            <option value="banca_online">Servicio de Banca en Línea</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="numero_cuenta">Número de Cuenta/Contrato</label>
+                        <input type="text" id="numero_cuenta" name="numero_cuenta" placeholder="Opcional">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_servicio">Fecha del Servicio <span class="required">*</span></label>
+                        <input type="date" id="fecha_servicio" name="fecha_servicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="periodo_facturacion">Período de Facturación</label>
+                        <input type="text" id="periodo_facturacion" name="periodo_facturacion"
+                            placeholder="Ej: Enero 2025">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalles de Facturación -->
+            <div class="form-section">
+                <h3>💰 Detalles de Facturación</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monto_principal">Monto Principal (L.) <span class="required">*</span></label>
+                        <input type="number" id="monto_principal" name="monto_principal" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tasa_interes">Tasa de Interés (%)</label>
+                        <input type="number" id="tasa_interes" name="tasa_interes" step="0.01" min="0"
+                            placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="comision">Comisión (L.)</label>
+                        <input type="number" id="comision" name="comision" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="impuestos">Impuestos (L.)</label>
+                        <input type="number" id="impuestos" name="impuestos" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="descripcion_servicio">Descripción del Servicio <span class="required">*</span></label>
+                    <textarea id="descripcion_servicio" name="descripcion_servicio" required
+                        placeholder="Describa detalladamente el servicio prestado..."></textarea>
+                </div>
+            </div>
+
+            <!-- Información Adicional -->
+            <div class="form-section">
+                <h3>📝 Información Adicional</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="metodo_pago">Método de Pago</label>
+                        <select id="metodo_pago" name="metodo_pago">
+                            <option value="">Seleccione método de pago</option>
+                            <option value="efectivo">Efectivo</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                            <option value="tarjeta">Tarjeta de Crédito/Débito</option>
+                            <option value="cheque">Cheque</option>
+                            <option value="debito_automatico">Débito Automático</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado_pago">Estado del Pago</label>
+                        <select id="estado_pago" name="estado_pago">
+                            <option value="pendiente">Pendiente</option>
+                            <option value="pagado">Pagado</option>
+                            <option value="vencido">Vencido</option>
+                            <option value="parcial">Pago Parcial</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" name="observaciones"
+                        placeholder="Observaciones adicionales..."></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-generar">
+                🧾 Generar Factura HTML
+            </button>
+
+
+        </form>
+    </div>
+
+    <!-- Modal de Factura -->
+    <div id="facturaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🧾 Factura Generada</h2>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="facturaContent" class="factura-html">
+                    <!-- Aquí se mostrará la factura -->
+                </div>
+                <div class="factura-actions">
+                    <button class="btn-action btn-print" onclick="imprimirFactura()">
+                        🖨️ Imprimir
+                    </button>
+                    <button class="btn-action btn-download" onclick="descargarFactura()">
+                        💾 Descargar HTML
+                    </button>
+                    <button class="btn-action btn-close" onclick="closeModal()">
+                        ❌ Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Establecer fecha actual por defecto
+        document.getElementById('fecha_servicio').value = new Date().toISOString().split('T')[0];
+
+        // Calcular total automáticamente
+        function calcularTotal() {
+            const montoPrincipal = parseFloat(document.getElementById('monto_principal').value) || 0;
+            const comision = parseFloat(document.getElementById('comision').value) || 0;
+            const impuestos = parseFloat(document.getElementById('impuestos').value) || 0;
+
+            const total = montoPrincipal + comision + impuestos;
+            return total.toFixed(2);
+        }
+
+        // Actualizar total cuando cambien los valores
+        document.getElementById('monto_principal').addEventListener('input', calcularTotal);
+        document.getElementById('comision').addEventListener('input', calcularTotal);
+        document.getElementById('impuestos').addEventListener('input', calcularTotal);
+
+        // Manejar envío del formulario
+        document.getElementById('facturaForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Validar campos requeridos
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+
+            if (!isValid) {
+                alert('Por favor, complete todos los campos requeridos.');
+                return;
+            }
+
+            // Generar factura usando AJAX
+            generarFacturaAJAX();
+        });
+
+        // Función para generar la factura usando AJAX
+        function generarFacturaAJAX() {
+            const formData = new FormData(document.getElementById('facturaForm'));
+
+            // Mostrar indicador de carga
+            const btnGenerar = document.querySelector('.btn-generar');
+            const originalText = btnGenerar.innerHTML;
+            btnGenerar.innerHTML = '⏳ Generando...';
+            btnGenerar.disabled = true;
+
+            fetch('generar_factura_html.php', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Mostrar factura en el modal
+                        document.getElementById('facturaContent').innerHTML = data.html;
+                        document.getElementById('facturaModal').style.display = 'block';
+
+                        // Guardar datos para descarga
+                        window.facturaData = {
+                            html: data.html,
+                            numero: data.numero_factura,
+                            fecha: new Date().toISOString().split('T')[0]
+                        };
+
+                        // Mostrar mensaje de éxito
+                        alert('Factura generada exitosamente: ' + data.numero_factura);
+                    } else {
+                        alert('Error: ' + (data.error || 'No se pudo generar la factura'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error al generar la factura. Por favor, intente nuevamente.');
+                })
+                .finally(() => {
+                    // Restaurar botón
+                    btnGenerar.innerHTML = originalText;
+                    btnGenerar.disabled = false;
+                });
+        }
+
+        // Función para generar la factura localmente (fallback)
+        function generarFactura() {
+            const formData = new FormData(document.getElementById('facturaForm'));
+            const data = Object.fromEntries(formData.entries());
+
+            // Calcular total
+            const total = calcularTotal();
+
+            // Generar número de factura
+            const numeroFactura = 'FAC-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+
+            // Crear HTML de la factura
+            const facturaHTML = crearFacturaHTML(data, numeroFactura, total);
+
+            // Mostrar en el modal
+            document.getElementById('facturaContent').innerHTML = facturaHTML;
+            document.getElementById('facturaModal').style.display = 'block';
+
+            // Guardar datos para descarga
+            window.facturaData = {
+                html: facturaHTML,
+                numero: numeroFactura,
+                fecha: new Date().toISOString().split('T')[0]
+            };
+        }
+
+        // Función para crear el HTML de la factura
+        function crearFacturaHTML(data, numeroFactura, total) {
+            const fechaActual = new Date().toLocaleDateString('es-ES');
+            const fechaServicio = new Date(data.fecha_servicio).toLocaleDateString('es-ES');
+
+            return `
+                <div class="factura-header">
+                    <img src="img/logo.png" alt="J-Bank Logo" class="factura-logo">
+                    <h1 class="factura-title">FACTURA BANCARIA</h1>
+                    <p class="factura-subtitle">Tu banco, tu confianza</p>
+                    <p>Avenida La Paz, Edificio J-Bank<br>
+                    Tegucigalpa, Honduras<br>
+                    Tel: +504 2216-0000 | Email: contacto@jbank.com</p>
+                </div>
+                
+                <div class="factura-info">
+                    <div class="info-section">
+                        <h3>📋 Información de la Factura</h3>
+                        <div class="info-row">
+                            <span class="info-label">Número de Factura:</span>
+                            <span>${numeroFactura}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Fecha de Emisión:</span>
+                            <span>${fechaActual}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Fecha de Servicio:</span>
+                            <span>${fechaServicio}</span>
+                        </div>
+                        ${data.periodo_facturacion ? `
+                        <div class="info-row">
+                            <span class="info-label">Período:</span>
+                            <span>${data.periodo_facturacion}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>👤 Información del Cliente</h3>
+                        <div class="info-row">
+                            <span class="info-label">Nombre:</span>
+                            <span>${data.nombre_cliente}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">DNI:</span>
+                            <span>${data.dni_cliente}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span>${data.email_cliente}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Teléfono:</span>
+                            <span>${data.telefono_cliente}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Dirección:</span>
+                            <span>${data.direccion_cliente}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3>💳 Información del Servicio</h3>
+                    <div class="info-row">
+                        <span class="info-label">Tipo de Servicio:</span>
+                        <span>${data.tipo_servicio.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
+                    </div>
+                    ${data.numero_cuenta ? `
+                    <div class="info-row">
+                        <span class="info-label">Número de Cuenta:</span>
+                        <span>${data.numero_cuenta}</span>
+                    </div>
+                    ` : ''}
+                    <div class="info-row">
+                        <span class="info-label">Descripción:</span>
+                        <span>${data.descripcion_servicio}</span>
+                    </div>
+                </div>
+                
+                <table class="conceptos-table">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto (L.)</th>
+                            <th>Total (L.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Monto Principal</td>
+                            <td>L. ${parseFloat(data.monto_principal).toFixed(2)}</td>
+                            <td>L. ${parseFloat(data.monto_principal).toFixed(2)}</td>
+                        </tr>
+                        ${parseFloat(data.comision) > 0 ? `
+                        <tr>
+                            <td>Comisión</td>
+                            <td>L. ${parseFloat(data.comision).toFixed(2)}</td>
+                            <td>L. ${parseFloat(data.comision).toFixed(2)}</td>
+                        </tr>
+                        ` : ''}
+                        ${parseFloat(data.impuestos) > 0 ? `
+                        <tr>
+                            <td>Impuestos</td>
+                            <td>L. ${parseFloat(data.impuestos).toFixed(2)}</td>
+                            <td>L. ${parseFloat(data.impuestos).toFixed(2)}</td>
+                        </tr>
+                        ` : ''}
+                        <tr class="total-row">
+                            <td><strong>TOTAL</strong></td>
+                            <td></td>
+                            <td><strong>L. ${parseFloat(total).toFixed(2)}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                ${(data.metodo_pago || data.estado_pago || data.observaciones) ? `
+                <div class="info-section">
+                    <h3>📝 Información Adicional</h3>
+                    ${data.metodo_pago ? `
+                    <div class="info-row">
+                        <span class="info-label">Método de Pago:</span>
+                        <span>${data.metodo_pago.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
+                    </div>
+                    ` : ''}
+                    ${data.estado_pago ? `
+                    <div class="info-row">
+                        <span class="info-label">Estado del Pago:</span>
+                        <span>${data.estado_pago.charAt(0).toUpperCase() + data.estado_pago.slice(1)}</span>
+                    </div>
+                    ` : ''}
+                    ${data.observaciones ? `
+                    <div class="info-row">
+                        <span class="info-label">Observaciones:</span>
+                        <span>${data.observaciones}</span>
+                    </div>
+                    ` : ''}
+                </div>
+                ` : ''}
+                
+                <div class="factura-footer">
+                    <p><strong>Esta factura es un documento oficial de J-Bank.</strong><br>
+                    Para cualquier consulta, contacte a nuestro servicio al cliente al +504 2216-0000 o envíe un correo a contacto@jbank.com</p>
+                    <p><strong>¡Gracias por confiar en J-Bank!</strong></p>
+                </div>
+            `;
+        }
+
+        // Función para cerrar el modal
+        function closeModal() {
+            document.getElementById('facturaModal').style.display = 'none';
+        }
+
+        // Función para imprimir la factura
+        function imprimirFactura() {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Factura J-Bank</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .factura-header { text-align: center; margin-bottom: 20px; }
+                        .factura-logo { max-width: 100px; }
+                        .factura-title { color: #002B5C; font-size: 24px; }
+                        .info-section { margin-bottom: 20px; }
+                        .info-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+                        .info-label { font-weight: bold; }
+                        .conceptos-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        .conceptos-table th, .conceptos-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        .conceptos-table th { background: #002B5C; color: white; }
+                        .total-row { background: #002B5C !important; color: white; font-weight: bold; }
+                        .factura-footer { text-align: center; margin-top: 20px; padding-top: 10px; border-top: 1px solid #ddd; }
+                        @media print { body { margin: 0; } }
+                    </style>
+                </head>
+                <body>
+                    ${document.getElementById('facturaContent').innerHTML}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Función para descargar la factura en HTML
+        function descargarFactura() {
+            if (!window.facturaData) return;
+
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Factura ${window.facturaData.numero} - J-Bank</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            line-height: 1.6; 
+                            color: #333; 
+                            max-width: 800px; 
+                            margin: 0 auto; 
+                            padding: 20px;
+                            background: white;
+                        }
+                        .factura-header { 
+                            text-align: center; 
+                            margin-bottom: 2rem; 
+                            padding-bottom: 1rem; 
+                            border-bottom: 3px solid #002B5C; 
+                        }
+                        .factura-logo { 
+                            max-width: 150px; 
+                            height: auto; 
+                            margin-bottom: 1rem; 
+                        }
+                        .factura-title { 
+                            font-size: 2rem; 
+                            color: #002B5C; 
+                            margin: 0; 
+                        }
+                        .factura-subtitle { 
+                            color: #0077b6; 
+                            font-size: 1.1rem; 
+                            margin: 0.5rem 0; 
+                        }
+                        .factura-info { 
+                            display: grid; 
+                            grid-template-columns: 1fr 1fr; 
+                            gap: 2rem; 
+                            margin-bottom: 2rem; 
+                        }
+                        .info-section h3 { 
+                            color: #002B5C; 
+                            border-bottom: 2px solid #0077b6; 
+                            padding-bottom: 0.5rem; 
+                            margin-bottom: 1rem; 
+                        }
+                        .info-row { 
+                            display: flex; 
+                            justify-content: space-between; 
+                            margin-bottom: 0.5rem; 
+                        }
+                        .info-label { 
+                            font-weight: bold; 
+                            color: #0077b6; 
+                        }
+                        .conceptos-table { 
+                            width: 100%; 
+                            border-collapse: collapse; 
+                            margin: 2rem 0; 
+                        }
+                        .conceptos-table th { 
+                            background: #002B5C; 
+                            color: white; 
+                            padding: 1rem; 
+                            text-align: left; 
+                        }
+                        .conceptos-table td { 
+                            padding: 1rem; 
+                            border-bottom: 1px solid #ddd; 
+                        }
+                        .conceptos-table tr:nth-child(even) { 
+                            background: #f8f9fa; 
+                        }
+                        .total-row { 
+                            background: #002B5C !important; 
+                            color: white; 
+                            font-weight: bold; 
+                        }
+                        .factura-footer { 
+                            text-align: center; 
+                            margin-top: 2rem; 
+                            padding-top: 1rem; 
+                            border-top: 1px solid #ddd; 
+                            color: #666; 
+                        }
+                        @media print {
+                            body { margin: 0; padding: 15px; }
+                            .factura-header { page-break-after: avoid; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    ${window.facturaData.html}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `factura_${window.facturaData.numero}_${window.facturaData.fecha}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Cerrar modal al hacer clic fuera de él
+        window.onclick = function (event) {
+            const modal = document.getElementById('facturaModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+
+</html>
